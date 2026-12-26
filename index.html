@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><title>내일은 피아니스트</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="theme-color" content="#0b0d10">
+<!-- 글꼴: IBM Plex Sans KR의 일부(SIL OFL) -->
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(plex400.woff2);font-display:swap}@font-face{font-family:Plex;font-weight:600;src:url(plex600.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0}html{height:100%;background:#0b0d10}
+body{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font:400 16px/1.45 Plex,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.hero{position:absolute;inset:0 0 auto;height:58%;overflow:hidden}
+.hero div{position:absolute;inset:0;background:url(hero.jpg) 50% 62%/cover;animation:in 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes in{from{opacity:0;transform:scale(1.05)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d1000 66%,#0b0d10c0 90%,#0b0d10)}
+form{position:relative;width:100%;max-width:380px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+h1{font-size:30px;line-height:1.25;font-weight:600;letter-spacing:-.045em;white-space:nowrap}
+.sub{margin-top:4px;color:#c3c7cc}
+.f{position:relative;margin-top:10px}.log{margin-top:6px;color:#9aa0a7;font-size:13px;line-height:1.5}[hidden]{display:none!important}
+#u,#p{width:100%;height:52px;padding:0 54px 0 16px;border:1.5px solid #3a4047;border-radius:12px;outline:0;background:#171a1f;color:#fff;font:400 17px Plex,sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+#u{padding-right:16px;margin-top:20px}#u::placeholder,#p::placeholder{color:#a3a9b0;opacity:1}#u:focus,#p:focus{border-color:#ffc04d}#u:-webkit-autofill,#p:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #171a1f inset;-webkit-text-fill-color:#fff}
+button{border:0;cursor:pointer;font:inherit}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#v{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:9px;background:none;color:#a3a9b0;display:grid;place-items:center}#v svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#v[aria-pressed=true]{color:#fff}#v[aria-pressed=true] .x{display:none}
+#b{width:100%;height:52px;margin-top:10px;border-radius:12px;background:#ffc04d;color:#17130a;font-weight:600;font-size:17px;transition:background .15s,transform .1s}#b:active{background:#f2ad31;transform:scale(.985)}#b:disabled{background:#3a3324;color:#e6d2a4;cursor:default}
+#e{min-height:44px;margin-top:10px;color:#ffb3a3;font-size:15px}
+.no .f,.no #u{animation:no .36s}.no #p,.no #u{border-color:#ff8f78}@keyframes no{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+form,.hero{transition:opacity .35s}.hero div{transition:transform .6s cubic-bezier(.5,0,.8,.4)}.open form{opacity:0}.open .hero{opacity:0;transition:opacity .4s .25s}.open .hero div{transform:scale(1.14)}.auto body{opacity:0}
+@media(min-width:700px) and (orientation:portrait){body{padding-bottom:9vh}.hero{height:62%}}
+@media(orientation:landscape) and (min-width:600px){body{justify-content:center}.hero{height:100%}.hero div{left:24%;background-position:50% 62%}.hero:after{background:linear-gradient(90deg,#0b0d10 25%,#0b0d10d0 38%,#0b0d1000 56%)}form{margin:0 0 0 max(5vw,env(safe-area-inset-left));max-width:368px;padding-bottom:0}.log{max-width:236px}#e{min-height:24px}}
+@media(max-height:430px){h1{font-size:25px}.f{margin-top:8px}#u{margin-top:10px}#u,#p,#b{height:44px}#v{top:0}#b{margin-top:8px}#e{margin-top:4px;min-height:22px;font-size:14px}.log{margin-top:0;font-size:12px}}
+@media(max-height:430px) and (max-width:599px){.hero{height:46%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero" aria-hidden="true"><div></div></div>
+<form id="f">
+<h1>내일은 피아니스트</h1><p class="sub">좋아하는 곡을 내 피아노로 연주하세요</p>
+<input id="u" type="text" placeholder="아이디" aria-label="아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" required>
+<div class="f"><input id="p" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" required><button id="v" type="button" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="x" d="M4 4l16 16"/></svg></button></div>
+<button id="b">시작하기</button><div id="e" role="alert"></div><p class="log">안전을 위해 접속 시각과 IP 주소, 기기 종류를 기록하고 90일 뒤에 지웁니다.</p>
+</form>
+<script>
+(() => {
+if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) return location.replace(location.href.replace('http:', 'https:'));
+const $ = i => document.getElementById(i), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), nap = t => new Promise(r => setTimeout(r, t)), ICONS = '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="theme-color" content="#0b0d10">';
+let busy = false;
+$('v').onclick = () => { const on = $('p').type === 'password'; $('p').type = on ? 'text' : 'password'; $('v').setAttribute('aria-pressed', on); $('p').focus(); };
+for (const i of ['u', 'p']) $(i).addEventListener('input', () => { $('e').textContent = ''; $('f').classList.remove('no'); });
+/* 이 기기에는 로그인 표만 둔다. 파일을 푸는 열쇠는 열 때마다 서버에서 받고 저장하지 않는다. 그래야 내보낸 기기가 다시 열지 못한다 */
+const KEY = 'etude-t', BASE = new URL('./', location.href), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', mp3: 'audio/mpeg', jpg: 'image/jpeg', woff2: 'font/woff2', txt: 'text/plain' }, type = p => TYPE[p.split('.').pop()] || 'application/octet-stream';
+const mem = { get() { try { return localStorage.getItem(KEY); } catch { return this.t || null; } }, set(b) { this.t = b; try { localStorage.setItem(KEY, b); } catch {} }, del() { this.t = null; try { localStorage.removeItem(KEY); } catch {} } }; try { localStorage.removeItem('etude-key'); indexedDB.deleteDatabase('etude-lock'); } catch {}
+const net0 = window.fetch.bind(window); let gate = '', kid = '';
+class No extends Error { constructor(j) { super(j.e); Object.assign(this, j); } }
+const ask = async (a, o = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { const r = await net0(gate, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a, kid, ...o }), signal: c.signal, referrerPolicy: 'no-referrer' }), j = await r.json(); if (!j.ok) throw new No(j); return j; } finally { clearTimeout(t); } };
+const setup = async () => { const c = await (await grab('lock.json', { cache: 'no-cache' })).json(); gate = c.gate; kid = c.kid; };
+const WHY = { kick: '관리자가 이 기기의 접속을 끝냈습니다.', block: '사용이 중지된 아이디입니다. 관리자에게 문의해 주세요.', limit: '다른 기기에서 로그인해 이 기기는 로그아웃되었습니다.', passwd: '비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요.', ip: '이곳에서는 접속할 수 없습니다. 관리자에게 문의해 주세요.', self: '로그아웃했습니다.' };
+const told = x => x.e === 'out' ? WHY[x.why] || '로그아웃되었습니다. 다시 로그인해 주세요.' : { wrong: '아이디나 비밀번호가 맞지 않습니다.' + (x.left > 0 && x.left < 4 ? ` ${x.left}번 더 틀리면 잠시 막힙니다.` : ''), wait: '여러 번 틀려 잠시 막았습니다. 15분 뒤에 다시 해 주세요.', blocked: WHY.block, ip: WHY.ip, login: '오래 쓰지 않아 로그아웃되었습니다. 다시 로그인해 주세요.', version: '새 버전을 올리는 중입니다. 1분 뒤에 다시 눌러 주세요.', short: '비밀번호를 8자 이상으로 정해 주세요.', same: '전과 다른 비밀번호로 정해 주세요.' }[x.e] || '서버에 문제가 있습니다. 잠시 뒤에 다시 해 주세요.';
+/* 쓰는 동안 1분마다 확인한다. 내보내졌으면 바로 닫고, 두 시간 넘게 확인하지 못해도 닫는다 */
+function watch(me) {
+  let last = Date.now(), at = 0; const bye = why => { try { if (why) sessionStorage.setItem('etude-why', why); } catch {} location.replace(BASE.href); };
+  const beat = async () => { if (Date.now() - at < 10000) return; at = Date.now(); try { await ask('beat', { t: mem.get() }); last = Date.now(); } catch (x) { if (x instanceof No && (x.e === 'out' || x.e === 'login')) { mem.del(); bye(told(x)); } else if (Date.now() - last > 72e5) bye('인터넷 연결을 확인하지 못해 닫았습니다. 다시 열어 주세요.'); } };
+  setInterval(beat, 60000); window.addEventListener('focus', beat); window.addEventListener('online', beat); document.addEventListener('visibilitychange', () => document.hidden || beat());
+  const box = document.querySelector('#set details'); if (!box) return; const d = document.createElement('div'); d.className = 'row'; d.style.cssText = 'margin:18px 0;align-items:center;display:flex;gap:10px;flex-wrap:wrap'; const n = document.createElement('span'); n.textContent = me.name === me.id ? me.id : `${me.name} (${me.id})`; n.style.cssText = 'margin-right:auto;color:var(--dim)'; d.append(n);
+  const add = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; d.append(b); }; if (me.admin) add('사용자 관리', () => { location.href = BASE.href + 'admin.html'; }); add('로그아웃', async () => { try { await ask('logout', { t: mem.get() }); } catch {} mem.del(); bye(WHY.self); }); box.before(d);
+}
+const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), dec = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
+const grab = async (f, o) => { const r = await fetch(f, o); if (!r.ok) throw Error(f + ' ' + r.status); return r; };
+const retire = () => { try { navigator.serviceWorker?.getRegistrations().then(a => a.forEach(r => r.scope === BASE.href && r.unregister())).catch(() => {}); } catch {} };
+/* 잠긴 파일을 이 화면에서 바로 풀어 앱을 연다. 앱이 요청하는 소리와 악보, 그림도 같은 자리에서 풀어 준다 */
+async function enter(key, list, me) {
+  const net = window.fetch.bind(window), take = async p => dec(key, await (async () => { for (let i = 0; ; i++) try { const r = await net(new URL('d/' + list[p], BASE)); if (!r.ok) throw Error(p + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { if (i > 1) throw e; await new Promise(r => setTimeout(r, 400)); } })());
+  const kept = new Map(), url = p => { if (!kept.has(p)) { const q = take(p).then(b => URL.createObjectURL(new Blob([b], { type: type(p) }))); q.catch(() => kept.delete(p)); kept.set(p, q); } return kept.get(p); }, text = async p => new TextDecoder().decode(await take(p));
+  const mine = u => { try { const x = new URL(u, BASE); if (x.origin !== BASE.origin || !x.pathname.startsWith(BASE.pathname)) return null; const p = decodeURIComponent(x.pathname.slice(BASE.pathname.length)); return Object.hasOwn(list, p) ? p : null; } catch { return null; } };
+  let [html, css] = await Promise.all([text('index.html'), text('css/style.css')]);
+  const swap = async (s, re) => { const found = [...new Set([...s.matchAll(re)].map(m => m[1]))], us = await Promise.all(found.map(url)); return found.reduce((a, p, i) => a.replaceAll(p, us[i]), s); };
+  [html, css] = await Promise.all([swap(html, /<script src="([^"]+)"/g), swap(css.replaceAll('../fonts/', 'fonts/'), /url\((fonts\/[^)]+)\)/g)]);
+  html = html.replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + css + '</style>').replace('</body>', () => '<script>window.__watch&&window.__watch()<\/script></body>').replace('<head>', '<head>' + ICONS + '<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">');
+  window.fetch = (u, o) => { const p = mine(u instanceof Request ? u.url : u); return p && !(o?.method && o.method !== 'GET') ? take(p).then(b => new Response(b, { headers: { 'content-type': type(p) } })) : net(u, o); };
+  const turn = new WeakMap(), hook = (C, lazy) => { const d = Object.getOwnPropertyDescriptor(C.prototype, 'src'); Object.defineProperty(C.prototype, 'src', { ...d, set(v) {
+    const n = (turn.get(this) || 0) + 1, p = /^(blob|data):/.test(v) ? null : mine(v); turn.set(this, n); if (!p) return d.set.call(this, v);
+    const go = () => { if (turn.get(this) === n) url(p).then(u => { if (turn.get(this) === n) d.set.call(this, u); }, () => { if (turn.get(this) === n) this.dispatchEvent(new Event('error')); }); };
+    queueMicrotask(() => { if (!lazy || this.loading !== 'lazy' || !window.IntersectionObserver) return go(); const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: '400px' }); o.observe(this); }); } }); };
+  hook(HTMLImageElement, true); hook(HTMLScriptElement);
+  const set = CSSStyleDeclaration.prototype.setProperty, art = new WeakMap(); CSSStyleDeclaration.prototype.setProperty = function (k, v, i) { if (k !== '--art') return set.call(this, k, v, i); const n = (art.get(this) || 0) + 1, p = mine(/url\("([^"]+)"\)/.exec(v)?.[1] || ' :'); art.set(this, n); if (!p) return set.call(this, k, v, i); url(p).then(u => { if (art.get(this) === n) set.call(this, k, `url("${u}")`, i); }, () => {}); };
+  return () => { window.__watch = () => watch(me); document.open(); document.write(html); document.close(); };
+}
+const readList = async key => JSON.parse(new TextDecoder().decode(await dec(key, await (await grab('list.bin', { cache: 'no-cache' })).arrayBuffer())));
+if (!window.crypto?.subtle) { $('e').textContent = '이 브라우저에서는 열 수 없습니다. Safari나 Chrome에서 열어 주세요.'; $('b').disabled = true; }
+else (async () => { // 전에 로그인한 기기는 묻지 않고 연다
+  const root = document.documentElement; try { const w = sessionStorage.getItem('etude-why'); if (w) { $('e').textContent = w; sessionStorage.removeItem('etude-why'); } } catch {}
+  const t = mem.get(); if (!t || busy) return; root.classList.add('auto'); busy = true;
+  try { await setup(); const me = await ask('open', { t }); if (me.change) fresh(me); else { const key = await aes(un(me.key)), show = await enter(key, await readList(key), me); retire(); return show(); } }
+  catch (x) { if (x instanceof No) { if (x.e === 'out' || x.e === 'login') mem.del(); $('e').textContent = told(x); } else $('e').textContent = '연결하지 못했습니다. 인터넷을 확인하고 새로 고쳐 주세요.'; }
+  busy = false; root.classList.remove('auto');
+})();
+/* 처음 받은 비밀번호는 바꾸고 들어온다 */
+let first = null;
+function fresh(me, old = '') { first = { old }; $('u').value = me.id; if (old) $('u').hidden = true; $('p').value = ''; if (old) { document.querySelector('.sub').textContent = '새 비밀번호를 8자 이상으로 정해 주세요'; $('p').placeholder = '새 비밀번호'; $('p').autocomplete = 'new-password'; $('b').textContent = '정하고 시작하기'; $('p').focus(); } else first = null; }
+$('f').onsubmit = async ev => {
+  ev.preventDefault(); if (busy) return; busy = true; const label = $('b').textContent, v = $('p').value.normalize('NFC'), id = $('u').value.trim(); $('b').disabled = true; $('b').textContent = '확인하는 중'; $('e').textContent = ''; $('f').classList.remove('no'); let step = 0, me;
+  try {
+    await setup();
+    if (first) { await ask('passwd', { t: mem.get(), old: first.old, pw: v }); first = null; me = await ask('open', { t: mem.get() }); }
+    else { me = await ask('login', { id, pw: v }); mem.set(me.t); if (me.change) { fresh(me, v); $('b').disabled = false; busy = false; return; } }
+    step = 1; const key = await aes(un(me.key)), list = await readList(key); $('b').textContent = '여는 중'; const open = await enter(key, list, me); retire(); $('p').blur(); document.body.classList.add('open'); await nap(matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 650); open();
+  } catch (x) {
+    document.body.classList.remove('open'); $('e').textContent = x instanceof No ? told(x) : step ? '로그인은 되었지만 앱을 받지 못했습니다. 다시 눌러 주세요. (' + String(x?.message || x).slice(0, 60) + ')' : '연결하지 못했습니다. 인터넷을 확인하고 다시 해 주세요.';
+    $('b').disabled = false; $('b').textContent = label; busy = false; if (x.e === 'wrong') { $('f').classList.add('no'); $('p').value = ''; $('p').focus(); }
+  }
+};
+})();
+</script>
+</body>
+</html>
