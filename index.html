@@ -39,7 +39,7 @@ form,.hero{transition:opacity .35s}.hero div{transition:transform .6s cubic-bezi
 <input id="n" type="text" placeholder="이름" aria-label="이름" autocomplete="name" maxlength="40" hidden>
 <input id="u" type="text" placeholder="휴대폰 번호" aria-label="휴대폰 번호 또는 아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" required>
 <div class="f"><input id="p" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" required><button id="v" type="button" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="x" d="M4 4l16 16"/></svg></button></div>
-<button id="b">시작하기</button><div id="e" role="alert"></div><div id="ln"><button id="j" type="button"></button><button id="fg" type="button">비밀번호를 잊었어요</button></div><p class="log">이름과 번호는 본인 확인에만 씁니다. 접속 시각, IP, 기기 종류(90일)와 연습 기록을 저장하며 관리자가 볼 수 있습니다. <a href="install.html">홈 화면에 추가하는 방법</a></p>
+<button id="b">시작하기</button><div id="e" role="alert"></div><div id="ln"><button id="j" type="button"></button><button id="fg" type="button">비밀번호를 잊었어요</button></div><p class="log">이름과 번호는 본인 확인에만 씁니다. 접속 시각, IP, 기기 종류(90일)와 연습 기록을 저장하며 관리자가 볼 수 있습니다. <a href="install.html">설치와 가입 방법</a></p>
 </form>
 <script>
 (() => {
@@ -61,7 +61,7 @@ mode('in');
 $('v').onclick = () => { const on = $('p').type === 'password'; $('p').type = on ? 'text' : 'password'; $('v').setAttribute('aria-pressed', on); $('p').focus(); };
 for (const i of ['n', 'u', 'p']) $(i).addEventListener('input', () => { say(''); $('f').classList.remove('no'); });
 /* 이 기기에는 로그인 표만 둔다. 파일을 푸는 열쇠는 열 때마다 서버에서 받고 저장하지 않는다. 그래야 내보낸 기기가 다시 열지 못한다 */
-const KEY = 'etude-t', BASE = new URL('./', location.href), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', mp3: 'audio/mpeg', jpg: 'image/jpeg', woff2: 'font/woff2', txt: 'text/plain' }, type = p => TYPE[p.split('.').pop()] || 'application/octet-stream';
+const KEY = 'etude-t', BASE = new URL('./', location.href), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', mp3: 'audio/mpeg', mp4: 'video/mp4', jpg: 'image/jpeg', woff2: 'font/woff2', txt: 'text/plain' }, type = p => TYPE[p.split('.').pop()] || 'application/octet-stream';
 const mem = { get() { try { return localStorage.getItem(KEY); } catch { return this.t || null; } }, set(b) { this.t = b; try { localStorage.setItem(KEY, b); } catch {} }, del() { this.t = null; try { localStorage.removeItem(KEY); } catch {} } }; try { localStorage.removeItem('etude-key'); indexedDB.deleteDatabase('etude-lock'); } catch {}
 const net0 = window.fetch.bind(window); let gate = '', kid = '';
 class No extends Error { constructor(j) { super(j.e); Object.assign(this, j); } }
