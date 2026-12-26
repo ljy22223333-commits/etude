@@ -14,18 +14,20 @@ body{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-dire
 form{position:relative;width:100%;max-width:380px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 h1{font-size:30px;line-height:1.25;font-weight:600;letter-spacing:-.045em;white-space:nowrap}
 .sub{margin-top:4px;color:#c3c7cc}
-.f{position:relative;margin-top:10px}.log{margin-top:6px;color:#9aa0a7;font-size:13px;line-height:1.5}[hidden]{display:none!important}
-#u,#p{width:100%;height:52px;padding:0 54px 0 16px;border:1.5px solid #3a4047;border-radius:12px;outline:0;background:#171a1f;color:#fff;font:400 17px Plex,sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .15s}
-#u{padding-right:16px;margin-top:20px}#u::placeholder,#p::placeholder{color:#a3a9b0;opacity:1}#u:focus,#p:focus{border-color:#ffc04d}#u:-webkit-autofill,#p:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #171a1f inset;-webkit-text-fill-color:#fff}
+.f{position:relative;margin-top:10px}.log a{color:#e9eaec;display:inline-block;padding:4px 0}.log{margin-top:6px;color:#9aa0a7;font-size:13px;line-height:1.5}[hidden]{display:none!important}
+#u,#p,#n{width:100%;height:52px;padding:0 54px 0 16px;border:1.5px solid #3a4047;border-radius:12px;outline:0;background:#171a1f;color:#fff;font:400 17px Plex,sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+#u,#n{padding-right:16px}#u,.join #n{margin-top:20px}.join #u{margin-top:10px}#n::placeholder,#u::placeholder,#p::placeholder{color:#a3a9b0;opacity:1}#n:focus,#u:focus,#p:focus{border-color:#ffc04d}#u:-webkit-autofill,#p:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #171a1f inset;-webkit-text-fill-color:#fff}
 button{border:0;cursor:pointer;font:inherit}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #v{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:9px;background:none;color:#a3a9b0;display:grid;place-items:center}#v svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#v[aria-pressed=true]{color:#fff}#v[aria-pressed=true] .x{display:none}
 #b{width:100%;height:52px;margin-top:10px;border-radius:12px;background:#ffc04d;color:#17130a;font-weight:600;font-size:17px;transition:background .15s,transform .1s}#b:active{background:#f2ad31;transform:scale(.985)}#b:disabled{background:#3a3324;color:#e6d2a4;cursor:default}
 #e{min-height:44px;margin-top:10px;color:#ffb3a3;font-size:15px}
+#e.good{color:#9fe0b8}#ln{display:flex;justify-content:space-between;gap:16px}#ln button{min-height:44px;padding:0;background:none;color:#e9eaec;font-size:15px}#j{font-weight:600;color:#ffc04d}
 .no .f,.no #u{animation:no .36s}.no #p,.no #u{border-color:#ff8f78}@keyframes no{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 form,.hero{transition:opacity .35s}.hero div{transition:transform .6s cubic-bezier(.5,0,.8,.4)}.open form{opacity:0}.open .hero{opacity:0;transition:opacity .4s .25s}.open .hero div{transform:scale(1.14)}.auto body{opacity:0}
-@media(min-width:700px) and (orientation:portrait){body{padding-bottom:9vh}.hero{height:62%}}
+@media(max-width:599px) and (min-height:431px){.hero{height:calc(100% - 392px);min-height:210px}body:has(.join) .hero{height:calc(100% - 454px);min-height:170px}#e:empty{min-height:0;margin-top:4px}}
+@media(min-width:700px) and (orientation:portrait){body{padding-bottom:9vh}.hero{height:calc(91% - 392px)}body:has(.join) .hero{height:calc(91% - 454px)}#e:empty{min-height:0}}
 @media(orientation:landscape) and (min-width:600px){body{justify-content:center}.hero{height:100%}.hero div{left:24%;background-position:50% 62%}.hero:after{background:linear-gradient(90deg,#0b0d10 25%,#0b0d10d0 38%,#0b0d1000 56%)}form{margin:0 0 0 max(5vw,env(safe-area-inset-left));max-width:368px;padding-bottom:0}.log{max-width:236px}#e{min-height:24px}}
-@media(max-height:430px){h1{font-size:25px}.f{margin-top:8px}#u{margin-top:10px}#u,#p,#b{height:44px}#v{top:0}#b{margin-top:8px}#e{margin-top:4px;min-height:22px;font-size:14px}.log{margin-top:0;font-size:12px}}
+@media(max-height:430px){h1{font-size:25px}.f{margin-top:8px}#u,.join #n{margin-top:10px}.join #u{margin-top:8px}#u,#p,#n,#b{height:44px}#v{top:0}#b{margin-top:8px}#e{margin-top:4px;min-height:22px;font-size:14px}.log{margin-top:0;font-size:12px}#ln button{min-height:36px}.sub{display:none}#e:empty{min-height:0;margin:0}.join{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;max-width:440px}.join>*{grid-column:1/-1}.join>#n{grid-column:1;margin-top:10px}.join>#u{grid-column:2;margin-top:10px}.join .log{display:none}.join .sub{display:none}}
 @media(max-height:430px) and (max-width:599px){.hero{height:46%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -34,32 +36,48 @@ form,.hero{transition:opacity .35s}.hero div{transition:transform .6s cubic-bezi
 <div class="hero" aria-hidden="true"><div></div></div>
 <form id="f">
 <h1>내일은 피아니스트</h1><p class="sub">좋아하는 곡을 내 피아노로 연주하세요</p>
-<input id="u" type="text" placeholder="아이디" aria-label="아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" required>
+<input id="n" type="text" placeholder="이름" aria-label="이름" autocomplete="name" maxlength="40" hidden>
+<input id="u" type="text" placeholder="휴대폰 번호" aria-label="휴대폰 번호 또는 아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" required>
 <div class="f"><input id="p" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" required><button id="v" type="button" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="x" d="M4 4l16 16"/></svg></button></div>
-<button id="b">시작하기</button><div id="e" role="alert"></div><p class="log">안전을 위해 접속 시각과 IP 주소, 기기 종류를 기록하고 90일 뒤에 지웁니다.</p>
+<button id="b">시작하기</button><div id="e" role="alert"></div><div id="ln"><button id="j" type="button"></button><button id="fg" type="button">비밀번호를 잊었어요</button></div><p class="log">이름과 번호는 본인 확인에만 씁니다. 접속 시각, IP, 기기 종류(90일)와 연습 기록을 저장하며 관리자가 볼 수 있습니다. <a href="install.html">홈 화면에 추가하는 방법</a></p>
 </form>
 <script>
 (() => {
 if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) return location.replace(location.href.replace('http:', 'https:'));
 const $ = i => document.getElementById(i), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), nap = t => new Promise(r => setTimeout(r, t)), ICONS = '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="theme-color" content="#0b0d10">';
-let busy = false;
+let busy = false; const SUB = document.querySelector('.sub').textContent, say = (t, good) => { $('e').textContent = t; $('e').classList.toggle('good', !!good); };
+/* 화면 하나로 로그인(in), 가입 신청(join), 비밀번호 재발급(forgot), 새 비밀번호 정하기(renew)를 한다 */
+let now = 'in'; const M = { in: ['시작하기', SUB, '비밀번호', '가입 신청'], join: ['가입 신청하기', '신청하면 관리자가 확인하고 승인합니다', '쓸 비밀번호 (8자 이상)', '로그인으로'], forgot: ['비밀번호 새로 받기', '가입할 때 적은 이름과 휴대폰 번호를 적어 주세요', '', '로그인으로'], renew: ['정하고 로그인하기', '새 비밀번호를 8자 이상으로 정해 주세요', '새 비밀번호', '로그인으로'] };
+const show = (i, on) => { $(i).hidden = !on; $(i).required = on; };
+function mode(m, keep) { now = m; const [b, sub, p, j] = M[m]; $('f').classList.toggle('join', m === 'join' || m === 'forgot'); show('n', m === 'join' || m === 'forgot'); show('u', m !== 'renew'); show('p', m !== 'forgot'); $('p').parentNode.hidden = m === 'forgot'; document.querySelector('.sub').textContent = sub; $('p').placeholder = p; $('p').autocomplete = m === 'in' ? 'current-password' : 'new-password'; $('p').value = ''; $('b').textContent = b; $('j').textContent = j; $('fg').hidden = m !== 'in'; $('u').inputMode = m === 'in' ? 'text' : 'tel'; if (!keep) say(''); $('f').classList.remove('no'); }
+$('j').onclick = () => { if (busy) return; if (now === 'renew') box.del('etude-r'); mode(now === 'in' ? 'join' : 'in'); $(now === 'join' ? 'n' : 'u').focus(); }; $('fg').onclick = () => { if (busy) return; mode('forgot'); $('n').focus(); };
+/* 이 기기에 남기는 작은 값: 기기 이름표(재발급 때 전에 쓰던 기기인지 알아본다)와 재발급 요청표 */
+const box = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+const label = () => { let d = box.get('etude-d'); if (!/^[0-9a-f]{64}$/.test(d || '')) { d = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join(''); box.set('etude-d', d); } return d; };
+/* 재발급 요청이 승인되었는지 이 화면을 열어 둔 동안 확인한다 */
+let asked = 0; const WAITING = '관리자에게 재발급을 요청했습니다. 승인되면 이 기기의 이 화면에서 새 비밀번호를 정할 수 있습니다.';
+async function ticket(loud) { clearTimeout(asked); const r = box.get('etude-r'); if (!r || now === 'renew') return; try { await setup(); const q = await ask('ticket', { r }); if (q.ok2) { if (busy) { asked = setTimeout(ticket, 3000); return; } mode('renew'); say('본인 확인이 끝났습니다. 새 비밀번호를 정해 주세요.', true); return; } if (loud && !$('e').textContent) say(WAITING, true); } catch (x) { if (x instanceof No && x.e === 'gone') { box.del('etude-r'); if (now === 'in') say('재발급 요청이 거절되었거나 기한이 지났습니다. 관리자에게 문의해 주세요.'); return; } } asked = setTimeout(ticket, 15000); }
+mode('in');
 $('v').onclick = () => { const on = $('p').type === 'password'; $('p').type = on ? 'text' : 'password'; $('v').setAttribute('aria-pressed', on); $('p').focus(); };
-for (const i of ['u', 'p']) $(i).addEventListener('input', () => { $('e').textContent = ''; $('f').classList.remove('no'); });
+for (const i of ['n', 'u', 'p']) $(i).addEventListener('input', () => { say(''); $('f').classList.remove('no'); });
 /* 이 기기에는 로그인 표만 둔다. 파일을 푸는 열쇠는 열 때마다 서버에서 받고 저장하지 않는다. 그래야 내보낸 기기가 다시 열지 못한다 */
 const KEY = 'etude-t', BASE = new URL('./', location.href), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', mp3: 'audio/mpeg', jpg: 'image/jpeg', woff2: 'font/woff2', txt: 'text/plain' }, type = p => TYPE[p.split('.').pop()] || 'application/octet-stream';
 const mem = { get() { try { return localStorage.getItem(KEY); } catch { return this.t || null; } }, set(b) { this.t = b; try { localStorage.setItem(KEY, b); } catch {} }, del() { this.t = null; try { localStorage.removeItem(KEY); } catch {} } }; try { localStorage.removeItem('etude-key'); indexedDB.deleteDatabase('etude-lock'); } catch {}
 const net0 = window.fetch.bind(window); let gate = '', kid = '';
 class No extends Error { constructor(j) { super(j.e); Object.assign(this, j); } }
-const ask = async (a, o = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { const r = await net0(gate, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a, kid, ...o }), signal: c.signal, referrerPolicy: 'no-referrer' }), j = await r.json(); if (!j.ok) throw new No(j); return j; } finally { clearTimeout(t); } };
+const ask = async (a, o = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), a === 'put' || a === 'sync' ? 60000 : 15000); try { const r = await net0(gate, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a, kid, ...o }), signal: c.signal, referrerPolicy: 'no-referrer' }), j = await r.json(); if (!j.ok) throw new No(j); return j; } finally { clearTimeout(t); } };
 const setup = async () => { const c = await (await grab('lock.json', { cache: 'no-cache' })).json(); gate = c.gate; kid = c.kid; };
 const WHY = { kick: '관리자가 이 기기의 접속을 끝냈습니다.', block: '사용이 중지된 아이디입니다. 관리자에게 문의해 주세요.', limit: '다른 기기에서 로그인해 이 기기는 로그아웃되었습니다.', passwd: '비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요.', ip: '이곳에서는 접속할 수 없습니다. 관리자에게 문의해 주세요.', self: '로그아웃했습니다.' };
-const told = x => x.e === 'out' ? WHY[x.why] || '로그아웃되었습니다. 다시 로그인해 주세요.' : { wrong: '아이디나 비밀번호가 맞지 않습니다.' + (x.left > 0 && x.left < 4 ? ` ${x.left}번 더 틀리면 잠시 막힙니다.` : ''), wait: '여러 번 틀려 잠시 막았습니다. 15분 뒤에 다시 해 주세요.', blocked: WHY.block, ip: WHY.ip, login: '오래 쓰지 않아 로그아웃되었습니다. 다시 로그인해 주세요.', version: '새 버전을 올리는 중입니다. 1분 뒤에 다시 눌러 주세요.', short: '비밀번호를 8자 이상으로 정해 주세요.', same: '전과 다른 비밀번호로 정해 주세요.' }[x.e] || '서버에 문제가 있습니다. 잠시 뒤에 다시 해 주세요.';
+const told = x => x.e === 'out' ? WHY[x.why] || '로그아웃되었습니다. 다시 로그인해 주세요.' : { wrong: '휴대폰 번호나 비밀번호가 맞지 않습니다.' + (x.left > 0 && x.left < 4 ? ` ${x.left}번 더 틀리면 잠시 막힙니다.` : ''), wait: '여러 번 틀려 잠시 막았습니다. 15분 뒤에 다시 해 주세요.', blocked: WHY.block, ip: WHY.ip, login: '오래 쓰지 않아 로그아웃되었습니다. 다시 로그인해 주세요.', version: '새 버전을 올리는 중입니다. 1분 뒤에 다시 눌러 주세요.', short: '비밀번호를 8자 이상으로 정해 주세요.', same: '전과 다른 비밀번호로 정해 주세요.', pending: '아직 승인을 기다리는 아이디입니다. 관리자가 승인하면 들어올 수 있습니다.', taken: '이미 가입한 번호입니다. 비밀번호를 잊었다면 로그인 화면에서 새로 받아 주세요.', phone: '휴대폰 번호를 확인해 주세요. 010으로 시작하는 번호를 적어야 합니다.', nomatch: '이름과 번호가 맞는 계정이 없습니다. 가입할 때 적은 그대로 적어 주세요.', gone: '기한이 지난 요청입니다. 다시 신청해 주세요.', badid: '아이디는 한글, 영문, 숫자와 . _ - 로 2~30자입니다. 띄어쓰기는 쓸 수 없습니다.', noname: '이름을 적어 주세요.', many: '오늘은 더 신청할 수 없습니다. 내일 다시 하거나 관리자에게 문의해 주세요.' }[x.e] || '서버에 문제가 있습니다. 잠시 뒤에 다시 해 주세요.';
 /* 쓰는 동안 1분마다 확인한다. 내보내졌으면 바로 닫고, 두 시간 넘게 확인하지 못해도 닫는다 */
 function watch(me) {
   let last = Date.now(), at = 0; const bye = why => { try { if (why) sessionStorage.setItem('etude-why', why); } catch {} location.replace(BASE.href); };
-  const beat = async () => { if (Date.now() - at < 10000) return; at = Date.now(); try { await ask('beat', { t: mem.get() }); last = Date.now(); } catch (x) { if (x instanceof No && (x.e === 'out' || x.e === 'login')) { mem.del(); bye(told(x)); } else if (Date.now() - last > 72e5) bye('인터넷 연결을 확인하지 못해 닫았습니다. 다시 열어 주세요.'); } };
+  const beat = async () => { if (Date.now() - at < 10000) return; at = Date.now(); try { const r = await ask('beat', { t: mem.get() }); last = Date.now(); if (me.admin) wait(r.wait); } catch (x) { if (x instanceof No && (x.e === 'out' || x.e === 'login')) { mem.del(); bye(told(x)); } else if (Date.now() - last > 72e5) bye('인터넷 연결을 확인하지 못해 닫았습니다. 다시 열어 주세요.'); } };
   setInterval(beat, 60000); window.addEventListener('focus', beat); window.addEventListener('online', beat); document.addEventListener('visibilitychange', () => document.hidden || beat());
-  const box = document.querySelector('#set details'); if (!box) return; const d = document.createElement('div'); d.className = 'row'; d.style.cssText = 'margin:18px 0;align-items:center;display:flex;gap:10px;flex-wrap:wrap'; const n = document.createElement('span'); n.textContent = me.name === me.id ? me.id : `${me.name} (${me.id})`; n.style.cssText = 'margin-right:auto;color:var(--dim)'; d.append(n);
+  /* 관리자에게는 홈 맨 위에 사용자 관리를 둔다. 기다리는 신청이 있으면 몇 건인지 보인다 */
+  let bar; const wait = n => { if (!bar) return; bar.lastChild.textContent = n ? `승인할 신청 ${n}건 보기` : '아이디 만들기, 가입 승인'; bar.lastChild.style.cssText = n ? 'background:var(--gold,#ffc04d);color:#17130a;border-radius:8px;padding:5px 11px;font-weight:600' : 'color:var(--dim)'; };
+  const top = document.getElementById('home'); if (me.admin && top) { bar = document.createElement('button'); bar.id = 'adm'; bar.type = 'button'; bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 2*var(--pad));margin:0 var(--pad) 16px;min-height:52px;padding:0 16px;border-radius:12px;background:var(--s2);color:var(--ink);font-size:15px;text-align:left'; const a = document.createElement('span'); a.textContent = '사용자 관리'; a.style.fontWeight = 600; bar.append(a, document.createElement('span')); bar.onclick = () => { location.href = BASE.href + 'admin.html'; }; top.prepend(bar); wait(me.wait); }
+  const box = document.querySelector('#set details'); if (!box) return; const d = document.createElement('div'); d.className = 'row'; d.style.cssText = 'margin:18px 0;align-items:center;display:flex;gap:10px;flex-wrap:wrap'; const n = document.createElement('span'); n.textContent = me.name; n.style.cssText = 'margin-right:auto;color:var(--dim)'; d.append(n);
   const add = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; d.append(b); }; if (me.admin) add('사용자 관리', () => { location.href = BASE.href + 'admin.html'; }); add('로그아웃', async () => { try { await ask('logout', { t: mem.get() }); } catch {} mem.del(); bye(WHY.self); }); box.before(d);
 }
 const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), dec = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
@@ -81,30 +99,34 @@ async function enter(key, list, me) {
     queueMicrotask(() => { if (!lazy || this.loading !== 'lazy' || !window.IntersectionObserver) return go(); const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: '400px' }); o.observe(this); }); } }); };
   hook(HTMLImageElement, true); hook(HTMLScriptElement);
   const set = CSSStyleDeclaration.prototype.setProperty, art = new WeakMap(); CSSStyleDeclaration.prototype.setProperty = function (k, v, i) { if (k !== '--art') return set.call(this, k, v, i); const n = (art.get(this) || 0) + 1, p = mine(/url\("([^"]+)"\)/.exec(v)?.[1] || ' :'); art.set(this, n); if (!p) return set.call(this, k, v, i); url(p).then(u => { if (art.get(this) === n) set.call(this, k, `url("${u}")`, i); }, () => {}); };
-  return () => { window.__watch = () => watch(me); document.open(); document.write(html); document.close(); };
+  return () => { window.__watch = () => watch(me); window.__acct = Object.freeze({ uid: me.uid, name: me.name, admin: !!me.admin, ask: (a, o) => ask(a, { t: mem.get(), ...o }) }); document.open(); document.write(html); document.close(); };
 }
 const readList = async key => JSON.parse(new TextDecoder().decode(await dec(key, await (await grab('list.bin', { cache: 'no-cache' })).arrayBuffer())));
 if (!window.crypto?.subtle) { $('e').textContent = '이 브라우저에서는 열 수 없습니다. Safari나 Chrome에서 열어 주세요.'; $('b').disabled = true; }
 else (async () => { // 전에 로그인한 기기는 묻지 않고 연다
   const root = document.documentElement; try { const w = sessionStorage.getItem('etude-why'); if (w) { $('e').textContent = w; sessionStorage.removeItem('etude-why'); } } catch {}
-  const t = mem.get(); if (!t || busy) return; root.classList.add('auto'); busy = true;
+  const t = mem.get(); if (!t) ticket(true); if (!t || busy) return; root.classList.add('auto'); busy = true;
   try { await setup(); const me = await ask('open', { t }); if (me.change) fresh(me); else { const key = await aes(un(me.key)), show = await enter(key, await readList(key), me); retire(); return show(); } }
   catch (x) { if (x instanceof No) { if (x.e === 'out' || x.e === 'login') mem.del(); $('e').textContent = told(x); } else $('e').textContent = '연결하지 못했습니다. 인터넷을 확인하고 새로 고쳐 주세요.'; }
-  busy = false; root.classList.remove('auto');
+  busy = false; root.classList.remove('auto'); ticket();
 })();
 /* 처음 받은 비밀번호는 바꾸고 들어온다 */
 let first = null;
-function fresh(me, old = '') { first = { old }; $('u').value = me.id; if (old) $('u').hidden = true; $('p').value = ''; if (old) { document.querySelector('.sub').textContent = '새 비밀번호를 8자 이상으로 정해 주세요'; $('p').placeholder = '새 비밀번호'; $('p').autocomplete = 'new-password'; $('b').textContent = '정하고 시작하기'; $('p').focus(); } else first = null; }
+function fresh(me, old = '') { $('ln').hidden = !!old; first = { old }; $('u').value = me.id; if (old) $('u').hidden = true; $('p').value = ''; if (old) { document.querySelector('.sub').textContent = '새 비밀번호를 8자 이상으로 정해 주세요'; $('p').placeholder = '새 비밀번호'; $('p').autocomplete = 'new-password'; $('b').textContent = '정하고 시작하기'; $('p').focus(); } else first = null; }
 $('f').onsubmit = async ev => {
-  ev.preventDefault(); if (busy) return; busy = true; const label = $('b').textContent, v = $('p').value.normalize('NFC'), id = $('u').value.trim(); $('b').disabled = true; $('b').textContent = '확인하는 중'; $('e').textContent = ''; $('f').classList.remove('no'); let step = 0, me;
+  ev.preventDefault(); if (busy) return; busy = true; const v = $('p').value.normalize('NFC'), id = $('u').value.trim(); $('b').disabled = true; $('b').textContent = '확인하는 중'; say(''); $('f').classList.remove('no'); let step = 0, me;
   try {
     await setup();
+    const done = (t) => { mode('in'); $('u').value = id; say(t, true); $('b').disabled = false; busy = false; };
+    if (now === 'join') { await ask('join', { id, pw: v, name: $('n').value.trim() }); return done('신청했습니다. 관리자가 승인하면 이 번호와 비밀번호로 들어올 수 있습니다.'); }
+    if (now === 'forgot') { const q = await ask('forgot', { id, name: $('n').value.trim(), d: label() }); box.set('etude-r', q.r); if (!q.ok2) { done(WAITING); ticket(); return; } mode('renew'); say('전에 쓰던 기기로 확인했습니다. 새 비밀번호를 정해 주세요.', true); $('b').disabled = false; busy = false; $('p').focus(); return; }
+    if (now === 'renew') { const q = await ask('renew', { r: box.get('etude-r'), pw: v }); box.del('etude-r'); mode('in'); $('b').textContent = '확인하는 중'; $('u').value = q.id; me = await ask('login', { id: q.id, pw: v, d: label() }); mem.set(me.t); }
     if (first) { await ask('passwd', { t: mem.get(), old: first.old, pw: v }); first = null; me = await ask('open', { t: mem.get() }); }
-    else { me = await ask('login', { id, pw: v }); mem.set(me.t); if (me.change) { fresh(me, v); $('b').disabled = false; busy = false; return; } }
+    else if (!me) { me = await ask('login', { id, pw: v, d: label() }); mem.set(me.t); if (me.change) { fresh(me, v); $('b').disabled = false; busy = false; return; } }
     step = 1; const key = await aes(un(me.key)), list = await readList(key); $('b').textContent = '여는 중'; const open = await enter(key, list, me); retire(); $('p').blur(); document.body.classList.add('open'); await nap(matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 650); open();
   } catch (x) {
     document.body.classList.remove('open'); $('e').textContent = x instanceof No ? told(x) : step ? '로그인은 되었지만 앱을 받지 못했습니다. 다시 눌러 주세요. (' + String(x?.message || x).slice(0, 60) + ')' : '연결하지 못했습니다. 인터넷을 확인하고 다시 해 주세요.';
-    $('b').disabled = false; $('b').textContent = label; busy = false; if (x.e === 'wrong') { $('f').classList.add('no'); $('p').value = ''; $('p').focus(); }
+    $('b').disabled = false; $('b').textContent = first ? '정하고 시작하기' : M[now][0]; busy = false; $('e').classList.remove('good'); if (x.e === 'gone') { box.del('etude-r'); mode('in', true); } if (x.e === 'wrong') { $('f').classList.add('no'); $('p').value = ''; $('p').focus(); }
   }
 };
 })();
