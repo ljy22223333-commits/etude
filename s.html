@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><title>받은 악보</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#131416">
+<meta property="og:title" content="악보가 도착했습니다"><meta property="og:description" content="눌러서 보고 들어 보세요"><meta property="og:type" content="website"><meta property="og:image" content="https://ljy22223333-commits.github.io/etude/hero.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(plex400.woff2);font-display:swap}@font-face{font-family:Plex;font-weight:600;src:url(plex600.woff2);font-display:swap}
+:root{color-scheme:dark;--bg:#131416;--s2:#292c30;--ink:#f3f1ea;--dim:#a6a8a9;--gold:#ffc04d;--l:max(18px,env(safe-area-inset-left));--r:max(18px,env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 16px/1.5 Plex,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+header{padding:calc(16px + env(safe-area-inset-top)) var(--r) 14px var(--l);display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:23px;font-weight:600;line-height:1.3;letter-spacing:-.02em}header p{color:var(--dim)}header div{flex:1;min-width:0}
+button,a.b{font:600 16px/1.3 Plex,sans-serif;color:var(--ink);border:0;border-radius:12px;min-height:48px;padding:0 18px;background:var(--s2);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+button:active,a.b:active{filter:brightness(1.2)}button[aria-pressed=true],.main{background:var(--ink)!important;color:#17191b!important}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#sheet{flex:1;overflow:auto;background:#faf8f2;color:#1b1d1f;padding:14px 12px 30px;-webkit-overflow-scrolling:touch}#sheet canvas{display:block;margin:0 auto}#sheet h2{display:none}
+#none{flex:1;display:grid;place-content:center;text-align:center;padding:30px;gap:8px}#none b{font-size:21px;font-weight:600}#none p{color:var(--dim);max-width:30em}
+footer{padding:12px var(--r) calc(12px + env(safe-area-inset-bottom)) var(--l);display:flex;gap:10px;justify-content:center;flex-wrap:wrap}footer .main{min-width:120px}
+small{flex-basis:100%;text-align:center;color:var(--dim);font-size:13px}small a{color:inherit}
+@media print{body{display:block;background:#fff;color:#000}header button,footer{display:none}#sheet{overflow:visible;padding:0;background:#fff}header{padding:0 0 10px}header p{color:#444}#sheet canvas{break-inside:avoid;width:100%!important;height:auto!important}}
+</style></head>
+<body>
+<header hidden><div><h1 id="name"></h1><p id="who"></p></div><button id="nm" aria-pressed="true">계이름</button><button id="pr">인쇄</button></header>
+<div id="sheet" hidden></div>
+<div id="none" role="status"><b id="nt">악보를 여는 중입니다</b><p id="np"></p></div>
+<footer hidden><button id="play" class="main">듣기</button><a id="take" class="b">내 음악에 담기</a><small>담기에는 ‘내일은 피아니스트’ 계정이 필요합니다.<br>피아노 소리: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano</a>, Alexander Holm, CC BY 3.0, 편집함</small></footer>
+<script src="s/sheet.js"></script>
+<script>
+'use strict';
+(() => {
+const $ = i => document.getElementById(i), DO = ['도', '도♯', '레', '레♯', '미', '파', '파♯', '솔', '솔♯', '라', '라♯', '시'], API = 'https://ummrwkiktlbsrdfjyrfw.supabase.co/functions/v1/piano-share?forceFunctionRegion=ap-south-1';
+let R = null, z = null, page = null, C = [], names = true, ctx = null, on = null, shown = '';
+const none = (t, p) => { stop(); $('none').hidden = false; $('sheet').hidden = document.querySelector('header').hidden = document.querySelector('footer').hidden = true; $('nt').textContent = t; $('np').textContent = p; };
+async function load() {
+  const c = (/^#([0-9a-f]{32})$/.exec(location.hash) || [])[1]; if (!c) return none('주소가 잘렸습니다', '받은 링크를 처음부터 끝까지 다시 눌러 주세요.'); if (c === shown) return; let again = false; try { again = !!sessionStorage.getItem(c); sessionStorage.setItem(c, 1); } catch {}
+  let j; try { j = await (await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a: 'get', c, again }), referrerPolicy: 'no-referrer' })).json(); } catch { return none('연결하지 못했습니다', '인터넷을 확인하고 다시 열어 주세요.'); }
+  if (!j.ok) return j.e === 'gone' ? none('볼 수 없는 악보입니다', '보낸 사람이 링크를 끊었거나 주소가 다릅니다.') : none('악보를 열지 못했습니다', '잠시 뒤에 다시 열어 주세요.');
+  shown = c; R = j.v; document.title = R.name; $('name').textContent = R.name; $('who').textContent = `${j.who ? j.who + ' · ' : ''}${R.meter} · ♩${Math.round(R.bpm)}`; $('take').href = './#take=' + c; $('none').hidden = true; $('sheet').hidden = document.querySelector('header').hidden = document.querySelector('footer').hidden = false; build(); draw(true);
+}
+const label = n => { const b = [1, 3, 6, 8, 10].includes(n.m % 12) && Sheet.black(z, n.m, n.s); return b ? '파도솔레라미시'[b[0]] + b[1] : DO[n.m % 12]; };
+function build() {
+  const N = R.notes.map(([s, m, d, v, l]) => ({ s, m, d, v, l: !!l, f: 0 })).sort((a, b) => a.s - b.s || a.m - b.m), r = N.filter(n => !n.l), l = N.filter(n => n.l), two = r.length && l.length ? 1 : 0, total = Math.floor(N.at(-1).s / R.unit + 1e-6) + 1; R.N = N;
+  z = Sheet.build({ notes: r.length ? r : l, acc: two ? l : [], two, solo: 0, unit: R.unit, meter: R.meter, key: R.keys[0][1], bars: Array.from({ length: total }, (_, i) => i * R.unit), ...(!r.length && { clef: 'f' }) }); z.fin = Math.max(z.fin, total * R.unit); for (const v of z.staves) for (const e of v.ev) for (const n of e.ns) n.f = label({ m: n.m, s: (e.cont || e).s });
+}
+function draw(all, pos = -9) {
+  const box = $('sheet'), W = Math.max(280, Math.min(1000, box.clientWidth - 24)), d = Math.min(3, devicePixelRatio || 1);
+  if (all) { page = Sheet.page(z, W); box.replaceChildren(...(C = page.rows.map((r, i) => { const c = document.createElement('canvas'); c.width = W * d; c.height = page.H * d; c.style.width = W + 'px'; c.style.height = page.H + 'px'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${r.first + 1}마디부터 ${r.first + r.bars}마디`); c.dataset.on = ''; return c; }))); }
+  page.rows.forEach((r, i) => { const here = pos >= r.a - .02 && pos < r.a + r.len, c = C[i]; if (!all && !here && !c.dataset.on) return; const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, page.H); page.draw(g, i, { pos: here ? pos : -9, tint: l => l ? '#2b6cb0' : '#b8431f', names }); if (here && !c.dataset.on) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); c.dataset.on = here ? 1 : ''; });
+}
+/* 듣기: 쓰는 음만 받아서 미리 예약해 튼다 */
+const near = m => Math.max(21, Math.min(108, Math.round(m / 3) * 3)), bufs = new Map();
+function stop() { if (!on) return; const o = on; on = null; cancelAnimationFrame(o.raf); clearTimeout(o.tm); for (const s of o.src) try { s.stop(); } catch {} $('play').textContent = '듣기'; if (page) draw(false); }
+async function play() {
+  if (on) return stop(); const o = on = { src: [], raf: 0, tm: 0 }; $('play').textContent = '준비하는 중'; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+  try { await Promise.all([...new Set(R.N.map(n => near(n.m)))].map(async k => { if (!bufs.has(k)) bufs.set(k, await ctx.decodeAudioData(await (await fetch(`s/${k}.mp3`)).arrayBuffer())); })); } catch { if (on === o) { stop(); $('play').textContent = '다시 듣기'; } return; } if (on !== o) return;
+  const q = 60 / R.bpm, t0 = ctx.currentTime + .15, out = ctx.createDynamicsCompressor(); out.connect(ctx.destination); let i = 0; $('play').textContent = '멈춤';
+  const feed = () => { for (; i < R.N.length && t0 + R.N[i].s * q < ctx.currentTime + 1.5; i++) { const n = R.N[i], t = Math.max(ctx.currentTime, t0 + n.s * q), e = t + n.d * q, s = ctx.createBufferSource(), g = ctx.createGain(), k = near(n.m); s.buffer = bufs.get(k); s.playbackRate.value = 2 ** ((n.m - k) / 12); g.gain.setValueAtTime(.25 + .65 * n.v, t); g.gain.setTargetAtTime(0, e, .12); s.connect(g).connect(out); s.start(t); s.stop(e + 1); o.src.push(s); } o.tm = setTimeout(feed, 400); }; feed();
+  const end = Math.max(...R.N.map(n => n.s + n.d)); let last = -1; const tick = () => { const p = (ctx.currentTime - t0) / q; if (p > end + .6) return stop(); const c = Math.max(-1, ...R.N.filter(n => n.s <= p + .02).slice(-1).map(n => n.s)); if (c !== last && c >= 0) { last = c; draw(false, c); } o.raf = requestAnimationFrame(tick); }; tick();
+}
+$('play').onclick = play; $('nm').onclick = () => { names = !names; $('nm').setAttribute('aria-pressed', names); draw(true); }; $('pr').onclick = () => { stop(); print(); }; let W0 = innerWidth; addEventListener('resize', () => { if (z && innerWidth !== W0) { W0 = innerWidth; draw(true); } }); addEventListener('hashchange', load); document.addEventListener('visibilitychange', () => document.hidden && stop());
+(document.fonts?.load('400 14px Plex') || Promise.resolve()).then(() => document.fonts.load('600 14px Plex')).catch(() => {}).then(load);
+})();
+</script>
+</body></html>
