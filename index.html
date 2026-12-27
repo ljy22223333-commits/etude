@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><title>내일은 피아니스트</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="theme-color" content="#0b0d10">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0d10">
 <!-- 글꼴: IBM Plex Sans KR의 일부(SIL OFL) -->
 <style>
 @font-face{font-family:Plex;font-weight:400;src:url(plex400.woff2);font-display:swap}@font-face{font-family:Plex;font-weight:600;src:url(plex600.woff2);font-display:swap}
@@ -46,7 +46,7 @@ form,.hero{transition:opacity .35s}.hero div{transition:transform .6s cubic-bezi
 <script>
 (() => {
 if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) return location.replace(location.href.replace('http:', 'https:'));
-const $ = i => document.getElementById(i), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), nap = t => new Promise(r => setTimeout(r, t)), ICONS = '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="theme-color" content="#0b0d10">';
+const $ = i => document.getElementById(i), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), nap = t => new Promise(r => setTimeout(r, t)), ICONS = '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="피아니스트"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0d10">';
 let busy = false; const SUB = document.querySelector('.sub').textContent, say = (t, good) => { $('e').textContent = t; $('e').classList.toggle('good', !!good); };
 /* 화면 하나로 로그인(in), 가입 신청(join), 비밀번호 재발급(forgot), 새 비밀번호 정하기(renew)를 한다 */
 let now = 'in'; const M = { in: ['시작하기', SUB, '비밀번호', '가입 신청'], join: ['가입 신청하기', '신청하면 관리자가 확인하고 승인합니다', '쓸 비밀번호 (8자 이상)', '로그인으로'], forgot: ['비밀번호 새로 받기', '가입할 때 적은 이름과 휴대폰 번호를 적어 주세요', '', '로그인으로'], renew: ['정하고 로그인하기', '새 비밀번호를 8자 이상으로 정해 주세요', '새 비밀번호', '로그인으로'] };
