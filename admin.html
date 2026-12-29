@@ -85,7 +85,7 @@ async function spec(x) {
 }
 function row(u) {
   const me = u.id === D.me, d = el('details'), h = el('summary'), n = el('div'), live = u.dev.filter(x => x.on), places = new Set(live.map(x => x.ip)).size, box1 = el('div', 'in'); d.open = open.has(u.id); d.ontoggle = () => d.open ? open.add(u.id) : open.delete(u.id);
-  const W = []; if (places > 1) W.push(`서로 다른 IP ${places}곳에서 함께 쓰는 중`); if (u.ips >= 6) W.push(`7일 동안 IP ${u.ips}곳에서 접속`); if (u.fails >= 5) W.push(`하루 동안 비밀번호 ${u.fails}번 틀림`);
+  const W = []; if (places > 1) W.push(`서로 다른 IP ${places}곳에서 함께 쓰는 중`); if (u.ips >= 12 && !u.admin) W.push(`7일 동안 IP ${u.ips}곳에서 접속`); if (u.fails >= 5) W.push(`하루 동안 비밀번호 ${u.fails}번 틀림`);
   n.append(el('b', '', u.name), W.length ? el('small', 'warn', W[0]) : el('small', '', u.week ? `이번 주 연습 ${mins(u.week)}` : '이번 주 연습 없음'));
   h.append(el('span', 'dot ' + (u.blocked ? 'off' : live.length ? 'on' : '')), n, el('span', 'r ' + (u.blocked ? 'off' : live.length ? 'on' : ''), u.blocked ? '사용 중지' : live.length ? '접속 중' : when(u.last))); d.append(h, box1);
   const dl = el('dl'), info = (k, v, c) => { if (v) dl.append(el('dt', '', k), el('dd', c, v)); }; info(/^01\d{8,9}$/.test(u.login) ? '휴대폰' : '아이디', tel(u.login) + (u.admin ? ' (관리자)' : ''), 'ip'); info('피아노', u.piano); info('마지막 곡', u.song); info('주의', W.join(', '), 'warn'); box1.append(dl);
